@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/fefeandbixinha-4ever.github.io/',
+  base: '/fefeandbixinha-4ever/',
   build: {
     outDir: 'docs',
     emptyOutDir: true,
