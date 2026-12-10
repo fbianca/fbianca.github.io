@@ -1,0 +1,147 @@
+/* ---------- Super Migas ---------- */
+.sm {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 280px;
+  background: var(--xp-beige);
+  /* impede seleção de texto e o "zoom/scroll" do navegador durante o jogo */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* HUD (barra superior) */
+.sm__hud {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(#fff, #ece9d8);
+  border-bottom: 1px solid #919b9c;
+}
+.sm__score { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.sm__score strong { font-size: 16px; color: #0a3fc0; }
+.sm__bar {
+  flex: 1;
+  min-width: 40px;
+  height: 12px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sm__bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#ffb3d6, #ff5fa2);
+  transition: width 0.25s ease-out;
+}
+.sm__lives { display: flex; gap: 2px; font-size: 20px; line-height: 1; }
+.sm__lives .is-full { color: #e53970; }
+.sm__lives .is-empty { color: #b9a9b1; }
+.sm__mute { padding: 4px 8px; }
+
+/* Palco: o canvas fica centralizado; a altura vem do espaço livre da janela */
+.sm__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #d4ecff;
+  /* arrastar o dedo aqui joga, não rola a página */
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.sm__canvas { display: block; touch-action: none; cursor: ns-resize; }
+
+/* Telas por cima do jogo */
+.sm__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.sm__card {
+  max-width: 340px;
+  padding: 14px 18px 16px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid #0831d9;
+  border-radius: 8px;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.35);
+  animation: sm-pop 0.3s ease-out;
+}
+.sm__card p { margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
+.sm__title { margin: 0 0 8px; font-size: 20px; color: #d6407f; text-shadow: 1px 1px 0 #fff, 2px 2px 0 #ffd0e4; }
+.sm__small { color: #666; font-size: 12px !important; }
+.sm__big { margin-top: 6px; padding: 7px 26px; font-size: 14px; font-weight: 700; }
+
+/* Mensagem de vitória: fica no alto para não cobrir a Bia e a Fernanda abraçadas */
+.sm__win {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  padding: 10px 18px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #ff5fa2;
+  border-radius: 10px;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
+  animation: sm-pop 0.4s ease-out;
+}
+.sm__win .sm__title { margin-bottom: 4px; }
+
+.sm__pause {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(0, 20, 80, 0.5);
+}
+
+/* Botões táteis: escondidos no desktop com mouse */
+.sm__touch { display: none; }
+@media (pointer: coarse) {
+  .sm__touch {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sm__tbtn {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+    color: #fff;
+    background: linear-gradient(#5b95f0, #2a62d8);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    opacity: 0.85;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sm__tbtn:active { opacity: 1; filter: brightness(1.15); }
+}
+
+@keyframes sm-pop {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}

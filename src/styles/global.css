@@ -1,0 +1,43 @@
+:root {
+  --xp-blue: #0054e3;
+  --xp-blue-dark: #00309c;
+  --xp-blue-light: #3d95ff;
+  --xp-green: #3c9a3c;
+  --xp-beige: #ece9d8;
+  --xp-text: #1b1b1b;
+  --font-xp: Tahoma, 'Segoe UI', Verdana, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-xp);
+  font-size: 13px;
+  color: var(--xp-text);
+  background: #000;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px dotted #fff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,113 @@
+/* ---------- MSN Messenger ---------- */
+/* container-type: as regras @container abaixo reagem à largura DA JANELA (inclusive ao maximizar), não da tela. */
+.msn {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  box-sizing: border-box;
+  font: 12px/1.4 Tahoma, Verdana, 'Segoe UI', sans-serif;
+  color: #1c1c1c;
+  background: linear-gradient(#e9f1fc, #cfdff6);
+}
+
+/* Cabeçalho: "Para: Biazinha (Online)" + mensagem pessoal */
+.msn__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(#fff, #dfeafa);
+  border-bottom: 1px solid #a9c1e8;
+}
+.msn__header-info { min-width: 0; }
+.msn__status { color: #3a8a1d; }
+.msn__status--offline { color: #888; }
+.msn__personal { color: #666; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.msn__header-avatars { display: none; gap: 4px; }
+
+.msn__main { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 8px; }
+.msn__chat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* Histórico */
+.msn__log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+}
+.msn__msg { margin-top: 2px; }
+.msn__who { margin-top: 8px; color: #666; font-size: 11px; }
+.msn__who + .msn__text { margin-top: 1px; }
+.msn__text { padding-left: 14px; font-size: 13px; overflow-wrap: anywhere; }
+.msn__msg--contact .msn__who { color: #b02a63; }
+.msn__msg--me .msn__who { color: #4d2f95; }
+
+.msn__typing { min-height: 16px; padding: 0 4px; color: #555; font-size: 11px; font-style: italic; }
+
+/* Área de resposta */
+.msn__compose { display: flex; gap: 6px; align-items: stretch; }
+.msn__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+}
+.msn__hint { color: #777; font-size: 11px; }
+.msn__reply {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: #0a3fc0;
+  background: #eaf2ff;
+  border: 1px solid #7fa6e8;
+  border-radius: 12px;
+  cursor: pointer;
+  animation: msn-pulse 1.4s ease-in-out infinite;
+}
+.msn__reply:hover, .msn__reply:focus-visible { background: #d6e6ff; outline: none; }
+@keyframes msn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(42, 111, 224, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(42, 111, 224, 0); }
+}
+.msn__send { min-width: 64px; }
+.msn__send:disabled { opacity: 0.5; cursor: default; }
+
+/* Coluna de avatares */
+.msn__side { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; width: 100px; }
+.msn__person { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 11px; color: #333; }
+
+/* Avatar (moldura com bevel, estilo MSN) */
+.msn-avatar {
+  flex: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #8fb4e8;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #fff, 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+.msn-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.msn-avatar__fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 700; }
+
+/* Janela estreita (celular / janela pequena): avatares vão para o cabeçalho */
+@container (max-width: 460px) {
+  .msn__side { display: none; }
+  .msn__header-avatars { display: flex; }
+  .msn__main { padding: 6px; }
+  .msn__text { padding-left: 8px; }
+}

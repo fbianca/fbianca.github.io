@@ -1,0 +1,88 @@
+/* ---------- CAT-OS ---------- */
+.catos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 300px;
+  box-sizing: border-box;
+  padding: 10px;
+  background: var(--xp-beige);
+}
+
+/* Moldura da foto (estilo campo "afundado" do Windows XP).
+   A altura vem do espaço livre da janela; a imagem usa contain, então nunca estoura. */
+.catos__frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff0f7;
+  border: 2px solid;
+  border-color: #7f9db9 #fff #fff #7f9db9;
+  box-shadow: inset 1px 1px 0 #404040;
+}
+.catos__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.catos__img.is-loaded { opacity: 1; animation: catos-pop 0.3s ease-out; }
+
+/* Carregando e erro ficam por cima da moldura */
+.catos__loading,
+.catos__error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: #7a2a5a;
+}
+.catos__error { background: #fff0f7; }
+.catos__error span { max-width: 32ch; font-size: 12px; color: #555; }
+.catos__error-cat { font-size: 44px; line-height: 1; }
+.catos__paw { font-size: 40px; line-height: 1; animation: catos-bounce 0.8s ease-in-out infinite; }
+
+/* Legenda: balãozinho amarelo, como as dicas do Windows */
+.catos__caption {
+  margin: 0;
+  padding: 6px 10px;
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  background: #ffffe1;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+.catos__actions { display: flex; justify-content: center; }
+.catos__next { min-width: 170px; padding: 6px 18px; font-size: 13px; }
+.catos__next:disabled { opacity: 0.6; cursor: default; }
+
+@keyframes catos-pop {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes catos-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 720px) {
+  .catos { padding: 8px; }
+  .catos__next { width: 100%; }
+}
