@@ -1,4 +1,4 @@
-# Ferlita XP
+# Fefe and Bixinha | 4ever
 
 Um Windows XP retrô em React + Vite + TypeScript + Framer Motion.
 
@@ -51,14 +51,3 @@ python3 -c "import hashlib;print(hashlib.pbkdf2_hmac('sha256', b'NOVA_SENHA', b'
 
 Cole o resultado em `PASSWORD_CHECK.hashHex`. Lembre: em site estático isso é só uma brincadeira, não
 segurança real. Não coloque nada sensível no repositório.
-
-## Deploy no GitHub Pages
-
-O `vite.config.ts` usa `base: './'` (caminhos relativos), então funciona com qualquer nome de repo.
-
-1. Crie o repositório no GitHub e faça push da branch `main`.
-2. Em **Settings > Pages > Build and deployment > Source**, escolha **GitHub Actions**.
-3. O workflow `.github/workflows/deploy.yml` publica a cada push.
-4. URL: `https://<usuario>.github.io/<repo>/` — é essa que vai no QR Code.
-
-Não use roteador por URL (BrowserRouter); a navegação é por estado, o que evita 404 no Pages.
