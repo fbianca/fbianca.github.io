@@ -32,7 +32,7 @@ export function StartMenu({ open, apps, onLaunch, onLogOff, onClose }: StartMenu
               <strong>{USER.name}</strong>
             </div>
             <ul className="startmenu__list">
-              {apps.map((app) => (
+              {apps.filter((app) => app.startMenu !== false).map((app) => (
                 <li key={app.id}>
                   <button
                     role="menuitem"

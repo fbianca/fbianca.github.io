@@ -38,18 +38,13 @@ export const MSN_CONFIG = {
 
   contact,
   me,
-
-  /** Texto exibido no cabeçalho da conversa. */
   header: {
     status: 'Online',
-    /** Status mostrado (em cinza) depois que a Biazinha manda a última mensagem. */
     statusOffline: 'Offline',
     personalMessage: 'Remember every dream, the things we said. Our hope will never end <3',
   },
 
-  /** Primeira mensagem, enviada pela Biazinha assim que a janela abre. */
   firstMessage: 'Fefe, ta por ai?',
-  /** Pausa (ms) entre a janela abrir e a primeira mensagem chegar. */
   introDelayMs: 700,
 
   /** Tempo (ms) entre a ÚLTIMA mensagem do JSON e a Biazinha ficar Offline. */
@@ -67,8 +62,7 @@ export const MSN_CONFIG = {
     perCharMs: 25,
     jitterMs: 600,
     maxMs: 6000,
-    /** Pausa (ms) entre uma mensagem chegar e a próxima começar a ser digitada. */
-    gapMs: 700,
+    gapMs: 1000,
   },
 
   /** Arquivos em public/sounds/ (veja README). */

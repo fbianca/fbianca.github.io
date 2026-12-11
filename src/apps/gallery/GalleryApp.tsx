@@ -11,14 +11,14 @@ export interface Photo {
 /** Adicione as fotos aqui (e coloque os arquivos em public/photos/). */
 const PHOTOS: Photo[] = [
   { file: 'photo1.jpg', caption: 'A primeira de todas, no RedShow ❤️' },
-  { file: 'photo2.jpg', caption: 'Essa aqui foi na Saraiva de SCS, a gente estava matando um tempo juntas lá' },
-  { file: 'photo3.jpg', caption: 'Eu gosto muito dessa, foi em algum shopping do ABC no fim de ano. Lembro que tinha bastante decoração de Natal lá' },
+  { file: 'photo2.jpg', caption: 'Essa aqui foi na Saraiva do shopping de SCS, a gente estava matando um tempo juntas lá' },
+  { file: 'photo3.jpg', caption: 'Eu gosto muito dessa, foi em algum shopping do ABC no fim de ano. Lembro que tinha bastante decoração de Natal por lá' },
   { file: 'photo4.jpg', caption: 'Na sua casita de scs. Eu amava ir pra lá e passar o dia ouvindo musicas, comendo coisinhas gostosas e só aproveitando da melhor forma a sua companhia' },
-  { file: 'photo5.jpg', caption: 'Aqui é quando a gente deu uma de Cosmo e Wanda sem querer com nossos cabelitchos' },
-  { file: 'photo6.jpg', caption: 'Fefe Potter e a super miga filosofal' },
-  { file: 'photo7.jpg', caption: 'O primeiro show do BMTH que vimos juntas, esse dia foi muito foda' },
+  { file: 'photo5.jpg', caption: 'Aqui foi quando a gente deu uma de Cosmo e Wanda sem querer com nossos cabelitchos' },
+  { file: 'photo6.jpg', caption: 'Fefe Potter e a Super Miga Filosofal' },
+  { file: 'photo7.jpg', caption: 'O primeiro show do BMTH que vimos juntas, esse dia foi muito bom' },
   { file: 'photo8.jpg', caption: 'Você sentadinha no pé do Will no segundo IWBT me enchendo de carinhooo 🥰' },
-  { file: 'photo9.jpg', caption: 'Fumando um debaixo da chuva no Lolla com a minha melhor companhia!' },
+  { file: 'photo9.jpg', caption: 'Fumando um debaixo da chuva, no Lolla com a minha melhor companhia!' },
   { file: 'photo10.jpg', caption: 'Eu amo a gente. 🥹' },
 ]
 
@@ -48,7 +48,7 @@ export function GalleryApp({ focused }: AppComponentProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [focused, viewing])
 
-  if (PHOTOS.length === 0) return <UnderConstruction title="Nossas Fotos" />
+  if (PHOTOS.length === 0) return <UnderConstruction title="Fotos" />
 
   const go = (step: number) =>
     setIndex((i) => (i === null ? i : (i + step + PHOTOS.length) % PHOTOS.length))

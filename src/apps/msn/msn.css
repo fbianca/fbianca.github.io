@@ -25,8 +25,6 @@
 .msn__status { color: #3a8a1d; }
 .msn__status--offline { color: #888; }
 .msn__personal { color: #666; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.msn__header-avatars { display: none; gap: 4px; }
-
 .msn__main { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 8px; }
 .msn__chat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 
@@ -88,26 +86,38 @@
 .msn__send:disabled { opacity: 0.5; cursor: default; }
 
 /* Coluna de avatares */
-.msn__side { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; width: 100px; }
-.msn__person { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 11px; color: #333; }
+.msn__side { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; width: 100px; flex-shrink: 0; }
+.msn__person { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; font-size: 11px; color: #333; }
+.msn__person figcaption { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.msn__side .msn-avatar { --msn-avatar-size: 88px; }
 
-/* Avatar (moldura com bevel, estilo MSN) */
+/* Avatar (moldura com bevel, estilo MSN). Lado controlado por --msn-avatar-size; borda indica online/offline. */
 .msn-avatar {
+  --msn-avatar-size: 80px;
+  --msn-avatar-border: #4cae3c; /* online */
+  width: var(--msn-avatar-size);
+  height: var(--msn-avatar-size);
   flex: none;
   box-sizing: border-box;
   overflow: hidden;
   background: #fff;
-  border: 2px solid #8fb4e8;
-  border-radius: 4px;
+  border: 2px solid var(--msn-avatar-border);
+  border-radius: 5px;
   box-shadow: inset 0 0 0 1px #fff, 1px 2px 4px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.4s;
 }
+.msn-avatar--offline { --msn-avatar-border: #9aa0a6; }
 .msn-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.msn-avatar__fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 700; }
+.msn-avatar__fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 700; font-size: calc(var(--msn-avatar-size) * 0.45); }
 
-/* Janela estreita (celular / janela pequena): avatares vão para o cabeçalho */
+/* Janela estreita (celular / janela pequena): mantém a coluna lateral, só com avatares menores */
 @container (max-width: 460px) {
-  .msn__side { display: none; }
-  .msn__header-avatars { display: flex; }
-  .msn__main { padding: 6px; }
+  .msn__side { width: 60px; gap: 6px; }
+  .msn__side .msn-avatar { --msn-avatar-size: 52px; }
+  .msn__person { gap: 2px; font-size: 10px; }
+  .msn__main { gap: 6px; padding: 6px; }
   .msn__text { padding-left: 8px; }
+  .msn__header { padding: 6px 8px; }
+  .msn__log { padding: 6px 8px; }
+  .msn__send { min-width: 56px; }
 }

@@ -24,4 +24,6 @@ export interface AppDefinition {
   autoHeight?: boolean
   /** Mostrar ícone na área de trabalho (padrão: true). */
   desktopIcon?: boolean
+  /** Listar no menu Iniciar (padrão: true). */
+  startMenu?: boolean
 }

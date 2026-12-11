@@ -22,11 +22,6 @@ export function MsnApp() {
   return (
     <div className="msn">
       <header className="msn__header">
-        {/* Avatares pequenos: só aparecem quando a janela é estreita (celular). */}
-        <div className="msn__header-avatars">
-          <MsnAvatar person={contact} size={36} />
-          <MsnAvatar person={me} size={36} />
-        </div>
         <div className="msn__header-info">
           <div>
             <strong>{contact.name}</strong>{' '}
@@ -39,14 +34,14 @@ export function MsnApp() {
       </header>
 
       <div className="msn__main">
-        {/* Coluna de avatares à esquerda (some em janelas estreitas). */}
+        {/* Coluna de avatares à esquerda; em janelas estreitas só encolhe (tamanho via CSS). */}
         <aside className="msn__side">
           <figure className="msn__person">
-            <MsnAvatar person={contact} size={88} />
+            <MsnAvatar person={contact} online={online} />
             <figcaption>{contact.name}</figcaption>
           </figure>
           <figure className="msn__person">
-            <MsnAvatar person={me} size={88} />
+            <MsnAvatar person={me} />
             <figcaption>{me.name}</figcaption>
           </figure>
         </aside>
